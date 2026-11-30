@@ -1,18 +1,22 @@
 import { VocabItem } from '../types';
+import hsk1Full from './vocab/hsk1.json';
+import hsk2Full from './vocab/hsk2.json';
+import hsk3Full from './vocab/hsk3.json';
+import hsk4Full from './vocab/hsk4.json';
 
 export const HSK_LEVEL_META: Record<
   1 | 2 | 3 | 4 | 5 | 6,
   { band: 'Elementary' | 'Intermediate'; targetWords: string; color: string; badgeBg: string; badgeText: string }
 > = {
-  1: { band: 'Elementary', targetWords: '300 words', color: '#2E7D6B', badgeBg: 'bg-emerald-50 border-emerald-200', badgeText: 'text-emerald-800' },
-  2: { band: 'Elementary', targetWords: '500 words', color: '#2A7B88', badgeBg: 'bg-teal-50 border-teal-200', badgeText: 'text-teal-800' },
-  3: { band: 'Elementary', targetWords: '1,000 words', color: '#2F66B0', badgeBg: 'bg-sky-50 border-sky-200', badgeText: 'text-sky-800' },
-  4: { band: 'Intermediate', targetWords: '2,000 words', color: '#B4691E', badgeBg: 'bg-amber-50 border-amber-200', badgeText: 'text-amber-800' },
-  5: { band: 'Intermediate', targetWords: '3,600 words', color: '#C84B31', badgeBg: 'bg-orange-50 border-orange-200', badgeText: 'text-orange-800' },
-  6: { band: 'Intermediate', targetWords: '5,400 words', color: '#7E3F8F', badgeBg: 'bg-purple-50 border-purple-200', badgeText: 'text-purple-800' },
+  1: { band: 'Elementary', targetWords: '505 words', color: '#FACC15', badgeBg: 'bg-[var(--bg-yellow-tint)] border-[var(--border-yellow)]', badgeText: 'text-[var(--text-yellow)]' },
+  2: { band: 'Elementary', targetWords: '747 words', color: '#8B5CF6', badgeBg: 'bg-[var(--bg-purple-tint)] border-[var(--border-purple)]', badgeText: 'text-[var(--text-purple)]' },
+  3: { band: 'Elementary', targetWords: '956 words', color: '#7C3AED', badgeBg: 'bg-[var(--bg-purple-tint)] border-[var(--border-purple)]', badgeText: 'text-[var(--text-purple-strong)]' },
+  4: { band: 'Intermediate', targetWords: '976 words', color: '#EAB308', badgeBg: 'bg-[var(--bg-yellow-tint)] border-[var(--border-yellow)]', badgeText: 'text-[var(--text-yellow)]' },
+  5: { band: 'Intermediate', targetWords: '1,071 words', color: '#6D28D9', badgeBg: 'bg-[var(--bg-surface-2)] border-[var(--border-subtle)]', badgeText: 'text-[var(--text-primary)]' },
+  6: { band: 'Intermediate', targetWords: '1,140 words', color: '#7C3AED', badgeBg: 'bg-[var(--bg-purple-tint)] border-[var(--border-purple)]', badgeText: 'text-[var(--text-purple)]' },
 };
 
-export const VOCAB_LIST: VocabItem[] = [
+const CURATED_VOCAB_LIST: VocabItem[] = [
   // ================= HSK 1 =================
   {
     id: 'v1-nihao',
@@ -600,6 +604,17 @@ export const VOCAB_LIST: VocabItem[] = [
     example: { zh: '这门手艺已经传承了三代人。', pinyin: 'Zhè mén shǒuyì yǐjīng chuánchéng le sāndài rén.', en: 'This craft has been passed down through three generations.' },
   },
 ];
+
+const curatedHanziSet = new Set(CURATED_VOCAB_LIST.map((v) => v.hanzi));
+
+const FULL_HSK14: VocabItem[] = [
+  ...(hsk1Full as VocabItem[]),
+  ...(hsk2Full as VocabItem[]),
+  ...(hsk3Full as VocabItem[]),
+  ...(hsk4Full as VocabItem[]),
+].filter((item) => !curatedHanziSet.has(item.hanzi));
+
+export const VOCAB_LIST: VocabItem[] = [...CURATED_VOCAB_LIST, ...FULL_HSK14];
 
 export const VOCAB_MAP: Record<string, VocabItem> = Object.fromEntries(
   VOCAB_LIST.map((v) => [v.id, v])

@@ -17,8 +17,8 @@ type StoryFilter = 'all' | 'cartoon' | 'tale';
 
 const FILTER_TABS: { id: StoryFilter; label: string }[] = [
   { id: 'all', label: 'All Stories' },
-  { id: 'cartoon', label: 'Cartoons (HSK 1–3)' },
-  { id: 'tale', label: 'Short Tales (HSK 4–6)' },
+  { id: 'cartoon', label: 'Cartoons (HSK 1–4)' },
+  { id: 'tale', label: 'Short Passages & Tales' },
 ];
 
 export function StoriesView({
@@ -68,7 +68,7 @@ export function StoriesView({
       <div
         role="tablist"
         aria-label="Filter stories by format"
-        className="flex items-center gap-6 border-b border-stone-200 overflow-x-auto"
+        className="flex items-center gap-6 border-b border-[var(--border-subtle)] overflow-x-auto"
       >
         {FILTER_TABS.map((tab, idx) => {
           const selected = kindFilter === tab.id;
@@ -84,8 +84,8 @@ export function StoriesView({
               tabIndex={selected ? 0 : -1}
               onClick={() => setKindFilter(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className={`shrink-0 pb-3 pt-1 text-sm font-semibold transition-colors cursor-pointer ${
-                selected ? 'text-[#C84B31]' : 'text-stone-500 hover:text-stone-800'
+              className={`shrink-0 pb-3 pt-1 text-sm font-bold transition-colors cursor-pointer ${
+                selected ? 'text-[var(--text-purple)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {tab.label}
@@ -95,14 +95,14 @@ export function StoriesView({
       </div>
 
       {filtered.length === 0 || !active ? (
-        <div className="rounded-3xl bg-white border border-stone-200 p-10 text-center">
-          <p className="text-stone-600 font-medium">
+        <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-10 text-center">
+          <p className="text-[var(--text-secondary)] font-medium">
             No {kindFilter === 'all' ? 'stories' : `${kindFilter}s`} match HSK Level {selectedLevel}.
           </p>
           <button
             type="button"
             onClick={() => setKindFilter('all')}
-            className="mt-3 rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+            className="mt-3 rounded-xl bg-[#FACC15] px-4 py-2 text-sm font-extrabold text-[#14131E] cursor-pointer"
           >
             Show All Formats
           </button>
@@ -110,7 +110,7 @@ export function StoriesView({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Story selector sidebar */}
-          <aside className="lg:col-span-4 space-y-2.5" aria-label="Story library">
+          <aside className="lg:col-span-4 space-y-2.5 lg:max-h-[78vh] lg:overflow-y-auto lg:pr-1" aria-label="Story library">
             {filtered.map((story) => {
               const isCurrent = story.id === active.id;
               const badge = HSK_LEVEL_META[story.hskLevel];
@@ -121,27 +121,27 @@ export function StoriesView({
                   onClick={() => setActiveId(story.id)}
                   className={`w-full text-left rounded-2xl border overflow-hidden transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-white border-[#C84B31] shadow-sm ring-1 ring-[#C84B31]/20'
-                      : 'bg-white/75 border-stone-200/80 hover:bg-white hover:border-stone-300'
+                      ? 'bg-[var(--bg-elevated)] border-[var(--accent-purple)] shadow-sm'
+                      : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] hover:bg-[var(--bg-surface-2)] hover:border-[var(--border-purple)]'
                   }`}
                 >
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${badge.badgeBg} ${badge.badgeText}`}
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${badge.badgeBg} ${badge.badgeText}`}
                         >
                           HSK {story.hskLevel}
                         </span>
-                        <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
-                          {story.kind === 'cartoon' ? '🎨 Cartoon' : '📜 Short Tale'}
+                        <span className="rounded-full bg-[var(--bg-surface-2)] border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                          {story.kind === 'cartoon' ? '🎨 Cartoon' : '📜 Passage'}
                         </span>
                       </div>
-                      <span className="text-xs text-stone-400">{story.readTime}</span>
+                      <span className="text-xs text-[var(--text-muted)]">{story.readTime}</span>
                     </div>
-                    <p className="font-zh text-lg font-bold text-stone-900">{story.titleZh}</p>
-                    <p className="text-sm font-medium text-stone-600">{story.titleEn}</p>
-                    <p className="text-xs text-stone-400 mt-1 line-clamp-2">{story.tagline}</p>
+                    <p className="font-zh text-lg font-bold text-[var(--text-primary)]">{story.titleZh}</p>
+                    <p className="text-sm font-medium text-[var(--text-secondary)]">{story.titleEn}</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">{story.tagline}</p>
                   </div>
                 </button>
               );
@@ -149,26 +149,26 @@ export function StoriesView({
           </aside>
 
           {/* Active story reader */}
-          <article className="lg:col-span-8 rounded-3xl bg-white border border-stone-200/90 shadow-xs overflow-hidden">
+          <article className="lg:col-span-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-purple)] shadow-sm overflow-hidden">
             {/* Header */}
-            <div className="px-6 py-5 border-b border-stone-100 bg-[#FCFBF8]">
+            <div className="px-6 py-5 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-2)]">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${HSK_LEVEL_META[active.hskLevel].badgeBg} ${HSK_LEVEL_META[active.hskLevel].badgeText}`}
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${HSK_LEVEL_META[active.hskLevel].badgeBg} ${HSK_LEVEL_META[active.hskLevel].badgeText}`}
                     >
                       HSK 3.0 · Level {active.hskLevel}
                     </span>
-                    <span className="text-xs font-medium text-stone-500">
-                      {active.kind === 'cartoon' ? '4-Panel Cartoon' : 'Graded Short Tale'} · {active.readTime}
+                    <span className="text-xs font-medium text-[var(--text-muted)]">
+                      {active.kind === 'cartoon' ? '4-Panel Cartoon' : 'Graded Short Story'} · {active.readTime}
                     </span>
                   </div>
-                  <h2 className="font-zh-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                  <h2 className="font-zh-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                     {active.titleZh}
                   </h2>
-                  <p className="text-sm text-stone-500">
-                    {active.titlePinyin} · <span className="text-stone-700 font-medium">{active.titleEn}</span>
+                  <p className="text-sm text-[var(--text-purple)]">
+                    {active.titlePinyin} · <span className="text-[var(--text-primary)] font-medium">{active.titleEn}</span>
                   </p>
                 </div>
 
@@ -176,10 +176,10 @@ export function StoriesView({
                   <button
                     type="button"
                     onClick={() => setShowPinyin((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-medium cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold cursor-pointer ${
                       showPinyin
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-white text-stone-600 border-stone-200'
+                        ? 'bg-[var(--accent-purple)] text-white border-[var(--border-purple)]'
+                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]'
                     }`}
                   >
                     {showPinyin ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -188,10 +188,10 @@ export function StoriesView({
                   <button
                     type="button"
                     onClick={() => setShowEnglish((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-medium cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold cursor-pointer ${
                       showEnglish
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-white text-stone-600 border-stone-200'
+                        ? 'bg-[var(--accent-purple)] text-white border-[var(--border-purple)]'
+                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]'
                     }`}
                   >
                     {showEnglish ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -210,18 +210,18 @@ export function StoriesView({
                     return (
                       <div
                         key={panel.id}
-                        className="rounded-2xl border-2 border-stone-800/85 bg-[#FFFDF9] overflow-hidden shadow-xs flex flex-col"
+                        className="rounded-2xl border-2 border-[var(--border-purple)] bg-[var(--bg-surface-2)] overflow-hidden shadow-xs flex flex-col"
                       >
-                        <div className="relative border-b-2 border-stone-800/85">
-                          <SceneArtwork sceneKey={panel.sceneKey} className="w-full h-40 object-cover" />
-                          <span className="absolute top-2.5 left-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">
+                        <div className="relative border-b-2 border-[var(--border-purple)]">
+                          <SceneArtwork sceneKey={panel.sceneKey} className="w-full aspect-square" />
+                          <span className="absolute top-2.5 left-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#14131E] border border-[#FACC15] text-xs font-extrabold text-[#FACC15]">
                             {idx + 1}
                           </span>
                           <button
                             type="button"
                             onClick={() => speakChinese(plainZh)}
                             aria-label={`Play panel ${idx + 1} audio`}
-                            className="absolute top-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-stone-800 shadow hover:text-[#C84B31] cursor-pointer"
+                            className="absolute top-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#14131E]/90 border border-[#A78BFA]/70 text-[#FDE047] shadow hover:bg-[#7C3AED] hover:text-white cursor-pointer"
                           >
                             <Volume2 className="h-4 w-4" />
                           </button>
@@ -229,11 +229,11 @@ export function StoriesView({
 
                         <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                           <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-1">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-purple)] mb-1">
                               {panel.speaker ? `${panel.speaker} · ` : ''}
                               {panel.captionEn}
                             </p>
-                            <p className="text-lg text-stone-900">
+                            <p className="text-lg text-[var(--text-primary)]">
                               <InteractiveText
                                 tokens={panel.tokens}
                                 savedIds={savedIds}
@@ -243,11 +243,11 @@ export function StoriesView({
                               />
                             </p>
                             {showPinyin && (
-                              <p className="text-xs text-stone-500 mt-1">{panel.pinyin}</p>
+                              <p className="text-xs text-[var(--text-purple)] mt-1">{panel.pinyin}</p>
                             )}
                           </div>
                           {showEnglish && (
-                            <p className="text-xs text-stone-700 pt-2 border-t border-stone-200/70">
+                            <p className="text-xs text-[var(--text-secondary)] pt-2 border-t border-[var(--border-subtle)]">
                               {panel.en}
                             </p>
                           )}
@@ -258,8 +258,8 @@ export function StoriesView({
                 </div>
               ) : (
                 <div className="space-y-5">
-                  <div className="rounded-2xl overflow-hidden border border-stone-200">
-                    <SceneArtwork sceneKey={active.coverScene} className="w-full h-44 object-cover" />
+                  <div className="rounded-2xl overflow-hidden border-2 border-[var(--border-purple)]">
+                    <SceneArtwork sceneKey={active.coverScene} className="w-full h-64 sm:h-72" />
                   </div>
 
                   {active.paragraphs?.map((para, idx) => {
@@ -267,22 +267,22 @@ export function StoriesView({
                     return (
                       <div
                         key={para.id}
-                        className="rounded-2xl bg-[#FAF8F4] border border-stone-200/70 p-5 space-y-2"
+                        className="rounded-2xl bg-[var(--bg-surface-2)] border border-[var(--border-subtle)] p-5 space-y-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-stone-400">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-purple)]">
                             Part {idx + 1}
                           </span>
                           <button
                             type="button"
                             onClick={() => speakChinese(plainZh, { rate: 0.88 })}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#C84B31] hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-yellow)] hover:underline cursor-pointer"
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                             Listen
                           </button>
                         </div>
-                        <p className="text-xl text-stone-900 leading-9">
+                        <p className="text-xl text-[var(--text-primary)] leading-9">
                           <InteractiveText
                             tokens={para.tokens}
                             savedIds={savedIds}
@@ -292,10 +292,10 @@ export function StoriesView({
                           />
                         </p>
                         {showPinyin && (
-                          <p className="text-sm text-stone-500 leading-relaxed">{para.pinyin}</p>
+                          <p className="text-sm text-[var(--text-purple)] leading-relaxed">{para.pinyin}</p>
                         )}
                         {showEnglish && (
-                          <p className="text-sm text-stone-700 pt-2 border-t border-stone-200/70 leading-relaxed">
+                          <p className="text-sm text-[var(--text-secondary)] pt-2 border-t border-[var(--border-subtle)] leading-relaxed">
                             {para.en}
                           </p>
                         )}
@@ -304,10 +304,10 @@ export function StoriesView({
                   })}
 
                   {active.culturalNote && (
-                    <div className="flex items-start gap-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 p-4 text-sm text-amber-950">
-                      <Sparkles className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-3 rounded-2xl bg-[var(--bg-yellow-tint)] border border-[var(--border-yellow)] p-4 text-sm text-[var(--text-yellow)]">
+                      <Sparkles className="h-4 w-4 text-[#EAB308] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-xs uppercase tracking-wider text-amber-700 mb-0.5">
+                        <p className="font-bold text-xs uppercase tracking-wider mb-0.5">
                           Cultural Note
                         </p>
                         <p>{active.culturalNote}</p>
@@ -319,9 +319,9 @@ export function StoriesView({
 
               {/* Mini comprehension check */}
               {active.quiz.length > 0 && (
-                <div className="rounded-2xl border border-stone-200 bg-[#FCFBF8] p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-500">
-                    <BookOpen className="h-4 w-4 text-[#C84B31]" />
+                <div className="rounded-2xl border border-[var(--border-purple)] bg-[var(--bg-surface-2)] p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-purple)]">
+                    <BookOpen className="h-4 w-4 text-[#EAB308]" />
                     Quick Comprehension Check
                   </div>
 
@@ -332,18 +332,18 @@ export function StoriesView({
 
                     return (
                       <div key={qIdx} className="space-y-2.5">
-                        <p className="text-sm font-semibold text-stone-900">{q.question}</p>
+                        <p className="text-sm font-semibold text-[var(--text-primary)]">{q.question}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           {q.options.map((opt, oIdx) => {
                             let btnStyle =
-                              'bg-white border-stone-200 text-stone-700 hover:border-stone-400';
+                              'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-purple)] hover:text-[var(--text-primary)]';
                             if (isAnswered) {
                               if (oIdx === q.correctIndex) {
-                                btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                                btnStyle = 'bg-[var(--bg-yellow-tint)] border-[var(--border-yellow)] text-[var(--text-yellow)] font-bold';
                               } else if (oIdx === chosen) {
-                                btnStyle = 'bg-rose-50 border-rose-300 text-rose-900';
+                                btnStyle = 'bg-rose-500/15 border-rose-500/60 text-[var(--text-danger)]';
                               } else {
-                                btnStyle = 'bg-white border-stone-200 text-stone-400';
+                                btnStyle = 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-muted)] opacity-70';
                               }
                             }
                             return (
@@ -362,16 +362,16 @@ export function StoriesView({
                         </div>
                         {isAnswered && (
                           <div
-                            className={`flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-xs ${
+                            className={`flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-xs border ${
                               isCorrect
-                                ? 'bg-emerald-50 text-emerald-900'
-                                : 'bg-rose-50 text-rose-900'
+                                ? 'bg-[var(--bg-yellow-tint)] border-[var(--border-yellow)] text-[var(--text-yellow)]'
+                                : 'bg-rose-500/15 border-rose-400/50 text-[var(--text-primary)]'
                             }`}
                           >
                             {isCorrect ? (
-                              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600" />
+                              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#EAB308]" />
                             ) : (
-                              <XCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" />
+                              <XCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-500" />
                             )}
                             <p>{q.explanation}</p>
                           </div>

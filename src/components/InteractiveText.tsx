@@ -28,10 +28,10 @@ export function InteractiveText({
             type="button"
             onClick={() => onSelectVocab(token.vocabId!)}
             title="Tap to inspect word & save to flashcards"
-            className={`inline rounded px-0.5 -mx-0.5 transition-colors cursor-pointer underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#C84B31] ${
+            className={`inline rounded px-0.5 -mx-0.5 transition-colors cursor-pointer underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#FACC15] ${
               isSaved
-                ? 'bg-emerald-100/80 text-emerald-950 decoration-emerald-500 hover:bg-emerald-200/80'
-                : 'decoration-[#C84B31]/65 hover:bg-[#C84B31]/12 hover:text-[#9A2E19]'
+                ? 'bg-[var(--bg-yellow-tint)] text-[var(--text-yellow)] decoration-[var(--border-yellow)] hover:opacity-90'
+                : 'decoration-[var(--accent-purple)] hover:bg-[var(--bg-purple-tint)] hover:text-[var(--text-purple)]'
             }`}
           >
             {token.text}
