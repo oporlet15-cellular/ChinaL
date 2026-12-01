@@ -33,8 +33,8 @@ const SCENE_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
     alt: 'Two chibi friends sharing a big pale-yellow umbrella in the rain',
   },
   'rain-4': {
-    src: './images/scenes/rain-3.jpg',
-    alt: 'Two chibi friends arriving safely under a pale-yellow umbrella',
+    src: './images/scenes/rain-4.jpg',
+    alt: 'Two happy chibi friends arriving safely at a glowing front porch under a bright yellow umbrella',
   },
   'cafe-1': {
     src: './images/scenes/cafe-1.jpg',
@@ -49,8 +49,8 @@ const SCENE_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
     alt: 'Two chibi characters laughing while swapping their coffee cups',
   },
   'cafe-4': {
-    src: './images/scenes/cafe-3.jpg',
-    alt: 'Two chibi characters chatting happily over coffee',
+    src: './images/scenes/cafe-4.jpg',
+    alt: 'Two joyful chibi friends clinking iced coffee and hot latte cups across a sunlit wooden cafe table',
   },
   'tale-horse': {
     src: './images/scenes/tale-horse.jpg',
